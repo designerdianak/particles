@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Directional Particle Displacement</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <aside class="panel">
+        <div class="panel__header">
+          <h1>Particle Media Lab</h1>
+          <p>Upload an image and push it through space with directional particle displacement.</p>
+        </div>
+
+        <label class="file-input">
+          <span>Upload image</span>
+          <input id="media-upload" type="file" accept="image/*" />
+        </label>
+
+        <div class="control-group">
+          <label for="particle-count">Particle count</label>
+          <input id="particle-count" type="range" min="1500" max="40000" step="500" value="12000" />
+          <output data-for="particle-count">12000</output>
+        </div>
+
+        <div class="control-group">
+          <label for="particle-size">Particle size</label>
+          <input id="particle-size" type="range" min="1" max="12" step="0.1" value="3.4" />
+          <output data-for="particle-size">3.4</output>
+        </div>
+
+        <div class="control-group">
+          <label for="displacement-length">Displacement length</label>
+          <input id="displacement-length" type="range" min="0" max="240" step="1" value="90" />
+          <output data-for="displacement-length">90</output>
+        </div>
+
+        <div class="control-group">
+          <label for="direction-x">Direction X</label>
+          <input id="direction-x" type="range" min="-1" max="1" step="0.01" value="0.35" />
+          <output data-for="direction-x">0.35</output>
+        </div>
+
+        <div class="control-group">
+          <label for="direction-y">Direction Y</label>
+          <input id="direction-y" type="range" min="-1" max="1" step="0.01" value="0.15" />
+          <output data-for="direction-y">0.15</output>
+        </div>
+
+        <div class="control-group">
+          <label for="direction-z">Direction Z</label>
+          <input id="direction-z" type="range" min="-1" max="1" step="0.01" value="1" />
+          <output data-for="direction-z">1.00</output>
+        </div>
+
+        <div class="control-group">
+          <label for="noise-intensity">Noise intensity</label>
+          <input id="noise-intensity" type="range" min="0" max="40" step="0.1" value="8" />
+          <output data-for="noise-intensity">8</output>
+        </div>
+
+        <div class="control-group">
+          <label for="glow-intensity">Glow intensity</label>
+          <input id="glow-intensity" type="range" min="0" max="1.5" step="0.01" value="0.45" />
+          <output data-for="glow-intensity">0.45</output>
+        </div>
+
+        <div class="control-group">
+          <label for="trail-density">Trail density</label>
+          <input id="trail-density" type="range" min="0" max="1" step="0.01" value="0.5" />
+          <output data-for="trail-density">0.50</output>
+        </div>
+
+        <div class="control-group">
+          <label for="depth-strength">Depth strength</label>
+          <input id="depth-strength" type="range" min="0" max="120" step="1" value="32" />
+          <output data-for="depth-strength">32</output>
+        </div>
+
+        <div class="control-group">
+          <label for="falloff-strength">Falloff strength</label>
+          <input id="falloff-strength" type="range" min="0" max="2" step="0.01" value="1" />
+          <output data-for="falloff-strength">1.00</output>
+        </div>
+
+        <div class="control-group">
+          <label for="falloff-radius">Falloff radius</label>
+          <input id="falloff-radius" type="range" min="0.05" max="1.5" step="0.01" value="1" />
+          <output data-for="falloff-radius">1.00</output>
+        </div>
+
+        <div class="control-group">
+          <label for="falloff-type">Falloff type</label>
+          <select id="falloff-type">
+            <option value="linear">Linear</option>
+            <option value="smoothstep">Smoothstep</option>
+            <option value="exponential">Exponential</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="save-png" type="button">Save PNG</button>
+          <button id="reset-controls" type="button">Reset</button>
+        </div>
+
+        <p id="status" class="status">Load an image to begin. This version runs directly from the HTML file.</p>
+      </aside>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
